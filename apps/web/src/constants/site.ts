@@ -1,3 +1,5 @@
+import { mensajeConOrigen } from '@/lib/atribucion';
+
 /** Imágenes servidas desde el propio sitio (el CDN de Hostinger dejó de responder). */
 export const LOGO_URL = '/logo-marca.png';
 export const HERO_URL = '/img/marketing-hero.webp';
@@ -49,9 +51,17 @@ export const BUDGET_RANGES = [
   'Prefiero conversarlo',
 ];
 
+/**
+ * Frase con la que el CRM reconoce que la consulta vino de esta web (Ajustes del
+ * rubro › identificadores de origen). Se suma sola a todos los mensajes de
+ * WhatsApp. Si se cambia acá, hay que cambiarla también en el panel.
+ */
+export const FRASE_ORIGEN_WEB = 'vengo de la web de Kocos Marketing';
+
+/** Siempre lleva la frase de origen; la red de llegada se suma al hacer clic (components/medicion.tsx). */
 export function whatsappHref(message = 'Hola, quiero consultar por un proyecto para mi marca.') {
   const digits = CONTACT.whatsapp.replace(/\D/g, '');
-  return digits ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : '#contacto';
+  return digits ? `https://wa.me/${digits}?text=${encodeURIComponent(mensajeConOrigen(message, FRASE_ORIGEN_WEB))}` : '#contacto';
 }
 
 export const SOCIAL_LINKS = [
