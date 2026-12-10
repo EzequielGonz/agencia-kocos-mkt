@@ -41,7 +41,7 @@ export function LeadForm({ need, industry = '', origen }: Props) {
       <div className="container contact-grid">
         <div className="contact-intro">
           
-          <h2>{CTA.form.title}<br /><em>{CTA.form.titleEm}</em></h2>
+          <h2>{CTA.form.title}{' '}<br /><em>{CTA.form.titleEm}</em></h2>
           <p>{CTA.form.intro}</p>
           <div className="contact-aside"><span>{CTA.form.aside}</span><ArrowUpRight size={45} strokeWidth={1} /></div>
         </div>
