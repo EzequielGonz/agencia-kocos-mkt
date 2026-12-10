@@ -79,6 +79,14 @@ export function seo({ matches, location }: SeoArgs, input: SeoInput): MetaDescri
 
 	if (origin) {
 		tags.push({ tagName: 'link', rel: 'canonical', href: canonical }, { property: 'og:url', content: canonical });
+
+		// El sitio está escrito para la Argentina: se lo declara a los buscadores (SEO 10/12).
+		if (!input.noindex) {
+			tags.push(
+				{ tagName: 'link', rel: 'alternate', hrefLang: 'es-AR', href: canonical },
+				{ tagName: 'link', rel: 'alternate', hrefLang: 'x-default', href: canonical },
+			);
+		}
 	}
 
 	if (imageUrl) {
@@ -89,9 +97,12 @@ export function seo({ matches, location }: SeoArgs, input: SeoInput): MetaDescri
 		);
 	}
 
-	if (input.noindex) {
-		tags.push({ name: 'robots', content: 'noindex' });
-	}
+	tags.push({
+		name: 'robots',
+		content: input.noindex
+			? 'noindex'
+			: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+	});
 
 	for (const block of [input.jsonLd ?? []].flat()) {
 		tags.push({ 'script:ld+json': block });

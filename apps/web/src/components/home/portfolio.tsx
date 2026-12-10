@@ -42,12 +42,12 @@ export function Portfolio() {
                 <div className="navegador">
                   <div className="navegador-barra"><i /><i /><i /><span>{t.dominio}</span></div>
                   <div className="navegador-pantalla">
-                    <img className="captura" src={`/img/trabajos/${t.id}-escritorio.webp`} alt="" width="1280" height="2578" loading="lazy" decoding="async" />
+                    <img className="captura" src={`/img/trabajos/${t.id}-escritorio.webp`} alt={`Sitio web de ${t.nombre} en computadora`} width="1280" height="2578" loading="lazy" decoding="async" />
                   </div>
                 </div>
                 <div className="celular">
                   <div className="celular-pantalla">
-                    <img className="captura" src={`/img/trabajos/${t.id}-celular.webp`} alt="" width="430" height="2977" loading="lazy" decoding="async" />
+                    <img className="captura" src={`/img/trabajos/${t.id}-celular.webp`} alt={`Sitio web de ${t.nombre} en celular`} width="430" height="2977" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>
