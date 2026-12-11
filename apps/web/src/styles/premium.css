@@ -245,3 +245,10 @@ h1 em, h2 em { color: inherit; }
   .tarjeta-viva { animation: none !important; opacity: 1; transform: translateX(12.6em); }
   .sistema-cinta-trazo { animation: none !important; stroke-dashoffset: 0; }
 }
+
+/* Páginas con portada oscura (servicios, rubros, guías): mientras la cabecera es transparente,
+   el menú, el nombre de la marca y el botón usan los colores claros de la misma paleta. */
+body:has(.doc-hero) .cabecera:not(.is-solida) .brand-lockup { color: var(--crema); }
+body:has(.doc-hero) .cabecera:not(.is-solida) .cabecera-nav a { color: #e4d1c0; }
+body:has(.doc-hero) .cabecera:not(.is-solida) .cabecera-nav a:hover { color: var(--crema); }
+body:has(.doc-hero) .cabecera:not(.is-solida) .cabecera-wa { background: var(--crema); color: var(--tinta); }
