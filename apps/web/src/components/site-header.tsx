@@ -54,7 +54,7 @@ export function SiteHeader() {
   const enlace = (item: Enlace, movil = false) => item.ruta
     ? <Link key={item.href} to={item.href} prefetch="intent" onClick={movil ? cerrar : undefined}>{item.texto}</Link>
     : <a key={item.href} href={item.href} onClick={movil ? cerrar : undefined}>{item.texto}</a>;
-  const wa = whatsappHref('Hola Kocos Marketing, vi la web y quiero consultar por mi proyecto.');
+  const wa = whatsappHref('Hola Kocos Marketing, los vi en la web y quiero consultar por mi proyecto.');
 
   return (
     <>
@@ -75,7 +75,7 @@ export function SiteHeader() {
       <div id="menu-movil" ref={menu} className="menu-movil" hidden={!abierto}>
         <nav aria-label="Navegación móvil">{enlaces.map(item => enlace(item, true))}</nav>
         <div className="menu-movil-pie">
-          <a className="menu-movil-wa" href={wa} target="_blank" rel="noopener noreferrer" onClick={cerrar}>
+          <a className="menu-movil-wa" data-ubicacion="menu-movil" href={wa} target="_blank" rel="noopener noreferrer" onClick={cerrar}>
             Escribinos por WhatsApp
           </a>
           <a className="menu-movil-tel" href="#contacto" onClick={cerrar}>Quiero mi proyecto</a>

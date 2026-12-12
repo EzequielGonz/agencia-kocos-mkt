@@ -1,5 +1,4 @@
 import { CONTACT, whatsappHref } from '@/constants/site';
-import { track } from '@/lib/track';
 
 export function WhatsAppFloat() {
   if (!CONTACT.whatsapp) return null;
@@ -11,7 +10,7 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Escribinos por WhatsApp"
-      onClick={() => track('click_whatsapp', { origen: window.location.pathname })}
+      data-ubicacion="flotante"
     >
       <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
         <path d="M16 3.25A12.68 12.68 0 0 0 5.05 22.3L3.4 28.35l6.2-1.62A12.7 12.7 0 1 0 16 3.25Z" />

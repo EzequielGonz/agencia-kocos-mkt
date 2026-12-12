@@ -10,7 +10,7 @@ export function SiteFooter() {
         <div className="footer-brand">
           <a href="/#inicio" aria-label="Kocos Marketing, volver al inicio"><BrandLogo /></a>
           <p>Webs, tiendas online, WhatsApp con CRM, automatizaciones y redes para pymes de Argentina.</p>
-          <a className="footer-cta" href={whatsappHref()} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} aria-hidden="true" /> Hablar por WhatsApp</a>
+          <a className="footer-cta" data-ubicacion="pie" href={whatsappHref()} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} aria-hidden="true" /> Hablar por WhatsApp</a>
         </div>
         <nav className="footer-links" aria-label="Servicios">
           <h3>Servicios</h3>
@@ -34,6 +34,7 @@ export function SiteFooter() {
       </div>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} Kocos Marketing</span>
+        <Link to="/privacidad">Política de privacidad</Link>
         <a href="#inicio">Volver arriba ↑</a>
       </div>
     </footer>

@@ -1,3 +1,5 @@
+import { mensajeWeb } from '@/lib/atribucion';
+
 /** Imágenes servidas desde el propio sitio (el CDN de Hostinger dejó de responder). */
 export const LOGO_URL = '/logo-marca.png';
 export const HERO_URL = '/img/marketing-hero.webp';
@@ -49,9 +51,16 @@ export const BUDGET_RANGES = [
   'Prefiero conversarlo',
 ];
 
-export function whatsappHref(message = 'Hola, quiero consultar por un proyecto para mi marca.') {
+/**
+ * Frase fija con la que el CRM reconoce que el mensaje viene de esta web (T-2/T-7).
+ * Tiene que coincidir con el identificador cargado para el rubro en el panel.
+ */
+export const MARCA_WEB = 'desde la web de Kocos Marketing';
+
+export function whatsappHref(message = 'Hola Kocos Marketing, los vi en la web y quiero consultar por un proyecto para mi marca.') {
   const digits = CONTACT.whatsapp.replace(/\D/g, '');
-  return digits ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : '#contacto';
+  // Todo mensaje lleva «los vi en la web» y la marca de la web, para que el CRM lo atribuya.
+  return digits ? `https://wa.me/${digits}?text=${encodeURIComponent(mensajeWeb(message, MARCA_WEB))}` : '#contacto';
 }
 
 export const SOCIAL_LINKS = [

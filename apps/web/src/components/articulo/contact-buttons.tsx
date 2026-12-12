@@ -1,6 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
 import { CONTACT, whatsappHref } from '@/constants/site';
-import { track } from '@/lib/track';
 
 type Props = { whatsappMessage: string; origen: string; primaryLabel: string; whatsappLabel: string; /** 'dark' sobre fondo negro, 'light' sobre crema. */ tone?: 'dark' | 'light' };
 
@@ -15,7 +14,8 @@ export function ContactButtons({ whatsappMessage, origen, primaryLabel, whatsapp
         target={hasWhatsapp ? '_blank' : undefined}
         rel={hasWhatsapp ? 'noopener noreferrer' : undefined}
         className={`button ${tone === 'dark' ? 'button-outline' : 'button-dark'}`}
-        onClick={hasWhatsapp ? () => track('click_whatsapp', { origen }) : undefined}
+        data-ubicacion="articulo-botones"
+        data-tipo={origen}
       >
         {whatsappLabel} <ArrowUpRight size={19} />
       </a>

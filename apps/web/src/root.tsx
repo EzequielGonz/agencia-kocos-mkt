@@ -19,14 +19,14 @@ import pulidoStylesheet from '@/styles/pulido.css?url';
 // Rediseño premium del 09/11: papel, tinta y la cinta naranja del logo. Va último.
 import premiumStylesheet from '@/styles/premium.css?url';
 import { publicOrigin } from '@/lib/site-origin.server';
-import { SIN_ANALITICA, configAnalitica } from '@/lib/analitica';
+import { SIN_ANALITICA, configAnalitica, esHostDeProduccion } from '@/lib/analitica';
 import { AnaliticaHead, MedicionCliente } from '@/components/medicion';
 import { HorizonsPreviewScripts } from './horizons-preview-scripts';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { ScrollReveal } from '@/components/scroll-reveal';
 import { WhatsAppFloat } from '@/components/whatsapp-float';
-import { LOGO_URL, VERIFICATION } from '@/constants/site';
+import { LOGO_URL, SITE_URL, VERIFICATION } from '@/constants/site';
 
 export const links: Route.LinksFunction = () => [
 	{ rel: 'stylesheet', href: stylesheet },
@@ -53,11 +53,15 @@ export function loader({ request }: Route.LoaderArgs) {
 	const origin = publicOrigin(request);
 	// Analítica y verificaciones: solo lo que esté cargado en las variables de
 	// entorno (NEXT_PUBLIC_*); los códigos de brand.ts quedan como respaldo.
-	const analitica = configAnalitica({
-		NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: VERIFICATION.google,
-		NEXT_PUBLIC_BING_SITE_VERIFICATION: VERIFICATION.bing,
-		...Object.fromEntries(Object.entries(process.env).filter(([, valor]) => valor)),
-	});
+	// GA4, GTM y el píxel solo en el dominio de producción, nunca en vistas previas ni en local.
+	const analitica = configAnalitica(
+		{
+			NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: VERIFICATION.google,
+			NEXT_PUBLIC_BING_SITE_VERIFICATION: VERIFICATION.bing,
+			...Object.fromEntries(Object.entries(process.env).filter(([, valor]) => valor)),
+		},
+		esHostDeProduccion(new URL(request.url).host, SITE_URL),
+	);
 
 	return data(
 		{ origin, analitica },

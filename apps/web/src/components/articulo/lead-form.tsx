@@ -54,7 +54,7 @@ export function LeadForm({ need, industry = '', origen }: Props) {
               <button type="button" className="text-link" onClick={() => setStatus('idle')}>Enviar otra consulta <ArrowUpRight size={18} /></button>
             </div>
           ) : (
-            <form onSubmit={submit}>
+            <form method="post" action="/consulta" onSubmit={submit}>
               <div className="form-title"><h3>{CTA.form.formTitle}</h3><span>01 / 01</span></div>
               <div className="form-grid">
                 <label>Nombre y apellido <span>*</span><input required autoComplete="name" value={form.full_name} onChange={e => change('full_name', e.target.value)} /></label>
@@ -69,6 +69,7 @@ export function LeadForm({ need, industry = '', origen }: Props) {
               </div>
               {status === 'error' && <p className="form-error" role="alert">{CTA.form.errorText}</p>}
               <button type="submit" disabled={status === 'sending'} className="button button-orange form-submit">{status === 'sending' ? 'Enviando consulta...' : CTA.form.submit} <ArrowUpRight size={19} /></button>
+              <p className="form-aviso">Usamos tus datos solo para responder tu consulta. <a href="/privacidad">Política de privacidad</a>.</p>
             </form>
           )}
         </div>

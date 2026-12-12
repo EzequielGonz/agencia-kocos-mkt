@@ -13,12 +13,13 @@ import { Faq } from '@/components/home/faq';
 import { FinalCta } from '@/components/home/final-cta';
 import { Contact } from '@/components/home/contact';
 import { Movimiento } from '@/components/home/movimiento';
+import { HOME_META } from '@/lib/paginas-meta';
 
 export function meta({ matches, location }: Route.MetaArgs) {
   const origin = siteOriginFrom(matches);
   return seo({ matches, location }, {
-    title: `Agencia de marketing digital y desarrollo web | ${FIRM_NAME}`,
-    description: 'Agencia de marketing digital en Argentina: páginas web, tiendas online, automatizaciones con IA, sistemas a medida y gestión de redes sociales para empresas.',
+    title: `${HOME_META.title} | ${FIRM_NAME}`,
+    description: HOME_META.description,
     image: SHARE_IMAGE_URL,
     jsonLd: [businessSchema(origin), websiteSchema(origin)],
   });

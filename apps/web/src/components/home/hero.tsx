@@ -108,7 +108,7 @@ export function Hero() {
           <h1>Web, redes y WhatsApp en un mismo sistema</h1>
           <p className="portada-bajada">Diseñamos tu web, ordenamos las consultas de WhatsApp con un CRM y automatizamos lo repetitivo, para que ninguna consulta quede sin respuesta.</p>
           <div className="portada-acciones">
-            <a href={whatsappHref('Hola Kocos Marketing, quiero ordenar mis consultas y mi web.')} target="_blank" rel="noopener noreferrer" className="boton boton-naranja">
+            <a href={whatsappHref('Hola Kocos Marketing, los vi en la web. Quiero ordenar mis consultas y mi web.')} data-ubicacion="portada" target="_blank" rel="noopener noreferrer" className="boton boton-naranja">
               <MessageCircle size={19} aria-hidden="true" /> Hablar por WhatsApp
             </a>
             <a href="#trabajos" className="boton boton-linea">Ver trabajos</a>

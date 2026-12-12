@@ -5,6 +5,7 @@ import { ArticleFinalCta } from '@/components/articulo/final-cta';
 import { LeadForm } from '@/components/articulo/lead-form';
 import { getGuiasHub } from '@/content/index.server';
 import { withBrand } from '@/lib/page-meta';
+import { GUIAS_META } from '@/lib/paginas-meta';
 import { breadcrumbSchema, businessSchema } from '@/lib/schema';
 import { seo, siteOriginFrom } from '@/lib/seo';
 import { SHARE_IMAGE_URL } from '@/constants/site';
@@ -20,8 +21,8 @@ export function loader() {
 export function meta({ matches, location }: Route.MetaArgs) {
   const origin = siteOriginFrom(matches);
   return seo({ matches, location }, {
-    title: withBrand('Guías de marketing digital para empresas'),
-    description: 'Guías para decidir sobre tu presencia digital: cuánto cuesta una web, qué automatizar, IA para empresas, redes sociales y cómo elegir una agencia.',
+    title: withBrand(GUIAS_META.title),
+    description: GUIAS_META.description,
     path: PATH,
     image: SHARE_IMAGE_URL,
     jsonLd: [businessSchema(origin), breadcrumbSchema(origin, BREADCRUMBS)],
